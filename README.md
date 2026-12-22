@@ -33,12 +33,23 @@ Unlike DFT, the RFT captures structure tied to **divisibility and prime factoriz
 
 The `features` mode output fed into a ControlNet (xinsir-openpose-sdxl) conditions the generation on the **multiplicative periodicity structure** of the input scene — without segmentation or object detection.
 
-| Input | Ramanujan features | Generated (seed 1337) | Generated (seed 308862) |
-|-------|-------------------|----------------------|------------------------|
-| SUV + grocery bags | arithmetic signature of bags/car/floor | SUV, bags, garage reproduced | Same structure, white car variant |
-| Kids playing basketball | fence grid captured as dominant periodicity | Chain-link fence + court reconstructed | — |
+**Input photo**
 
-The ControlNet sees only the Ramanujan coefficient map — no colour, no edges, no segmentation. The scene layout is recovered from the arithmetic structure alone.
+![Input](assets/input_groceries.jpg)
+
+**Ramanujan features** (mode=`features`, Q=32, axis=`both`)
+
+![Features](assets/features_groceries.png)
+
+**ControlNet output — seed 1337**
+
+![Result seed 1337](assets/controlnet_result_seed1337.png)
+
+**ControlNet output — seed 308862**
+
+![Result seed 308862](assets/controlnet_result_seed308862.png)
+
+The ControlNet sees only the Ramanujan coefficient map — no colour, no edges, no segmentation. The scene layout (SUV, bags, garage, floor lines) is recovered from the arithmetic structure alone. Different seeds produce valid variations while preserving the structural composition.
 
 ## Installation
 
